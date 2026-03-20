@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>CRM</title>
+</head>
+<body>
+
+<h1>Ученики</h1>
+<div id="list"></div>
+
+<script>
+async function load() {
+  const res = await fetch('http://localhost:3000/students');
+  const data = await res.json();
+
+  let html = '';
+
+  data.forEach(s => {
+    html += `
+      <div>
+        ${s.time} - ${s.name} 
+        <button onclick="update('${s.name}','👍')">👍</button>
+        <button onclick="update('${s.name}','❓')">❓</button>
+        <button onclick="update('${s.name}','🔘')">🔘</button>
+      </div>
+    `;
+  });
+
+  document.getElementById('list').innerHTML = html;
+}
+
+async function update(name, status) {
+  await fetch('http://localhost:3000/students', {
+    method: 'PUT',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ name, status })
+  });
+
+  load();
+}
+
+load();
+</script>
+
+</body>
+</html>
